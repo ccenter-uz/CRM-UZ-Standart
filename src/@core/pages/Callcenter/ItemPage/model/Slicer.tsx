@@ -18,11 +18,11 @@ const useItemPageSlicer = create((set) => ({
     const res = await api.get(`/organization/one/${id}`);
 
     set({
-      data: res.data,
+      data: Array.isArray(res?.data) ? res.data : [],
     });
     set({ loading: false });
 
-    return res.data;
+    return res?.data;
   },
 }));
 

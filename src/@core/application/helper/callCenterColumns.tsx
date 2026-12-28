@@ -46,6 +46,7 @@ export const callcenterColumns = [
         <Text
           as="a"
           target="_blank"
+          rel="noopener noreferrer"
           href={`${IMG_URL}/${t}`}
           color={"blue.300"}
           cursor={"pointer"}

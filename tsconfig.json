@@ -11,7 +11,7 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
     "allowSyntheticDefaultImports": true,
     "plugins": [
@@ -28,14 +28,15 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "src/middleware.ts",
+    "src/proxy.ts",
     "src/@core/apps/context/main.jsx",
     "src/@core/shared/hooks/useAuthContext.jsx",
     "src/@core/shared/hooks/useAuth.jsx",
     "src/@core/shared/UI/ExcelTable/index.tsx",
     "src/@core/apps/utils/fn.js",
     "src/@core/pages/Dashboard/model/Model.jsx",
-    "src/@core/shared/ui/Autocomplete/index.tsx"
+    "src/@core/shared/ui/Autocomplete/index.tsx",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

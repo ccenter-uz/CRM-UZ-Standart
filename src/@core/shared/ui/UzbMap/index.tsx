@@ -5,7 +5,7 @@ import { useDashboardSlicer } from "@/@core/pages/Dashboard/model/Slicer";
 import { getWarning } from "@/@core/pages/Dashboard/api";
 
 export const UzbMap: FC = () => {
-  const svgRef = useRef<any>();
+  const svgRef = useRef<any>(null);
   const { setId, id } = useDashboardSlicer();
 
   // handleColor

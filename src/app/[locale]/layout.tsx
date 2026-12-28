@@ -1,4 +1,6 @@
-import { NextIntlClientProvider, useMessages } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { notFound } from "next/navigation";
+import { routing } from "@/navigation";
 import { Inter } from "next/font/google";
 import { Metadata } from "next";
 import { ToastContainer } from "react-toastify";
@@ -17,20 +19,21 @@ export const metadata: Metadata = {
   },
 };
 
-const RootLayout = ({
+const RootLayout = async ({
   children,
-  params: { locale },
+  params,
 }: {
   children: React.ReactNode;
-  params: any;
+  params: Promise<{ locale: string }>;
 }) => {
-  const messages = useMessages();
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
     <html lang={locale} className={inter.className}>
       <body>
         <Providers>
-          <NextIntlClientProvider locale={locale} messages={messages}>
+          <NextIntlClientProvider>
             {children}
           </NextIntlClientProvider>
         </Providers>

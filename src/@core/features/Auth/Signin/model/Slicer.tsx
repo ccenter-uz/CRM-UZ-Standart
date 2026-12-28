@@ -14,7 +14,7 @@ const useSigninSlice = create((set) => ({
           role: GlobalVars.NullString,
         },
       });
-      set({ users: response?.data?.results });
+      set({ users: response?.data?.results || [] });
     } catch (error) {
       console.error(error);
     }

@@ -26,12 +26,18 @@ import Cookie from "js-cookie";
 import { useGlobal } from "@/@core/application/store/global";
 import { useRouter } from "next/navigation";
 
+// lax: not sent on cross-site requests; secure only on https so http setups can still sign in
+const cookieOptions = () => ({
+  sameSite: "lax" as const,
+  secure: window.location.protocol === "https:",
+});
+
 export const Signin = () => {
   const { getUsers, users } = useSignin();
   const {
     handleSubmit,
     register,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm();
   const { setRole } = useGlobal();
   const router = useRouter();
@@ -49,8 +55,8 @@ export const Signin = () => {
       (toast.success("Тизимга кириш муваффақиятли кирилди", {
         position: "bottom-right",
       }),
-      Cookie.set("access_token", res.data?.token),
-      Cookie.set("role", res.data?.role),
+      Cookie.set("access_token", res.data?.token, cookieOptions()),
+      Cookie.set("role", res.data?.role, cookieOptions()),
       localStorage.setItem("role", res.data?.role),
       setRole(res.data?.role),
       router.push("/"));
@@ -133,6 +139,7 @@ export const Signin = () => {
           sx={{ ...buttonStyle, mt: "24px" }}
           type="submit"
           form="sign-form"
+          isLoading={isSubmitting}
         >
           Кириш
         </Button>
