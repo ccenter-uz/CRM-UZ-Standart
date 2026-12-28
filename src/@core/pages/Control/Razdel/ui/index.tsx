@@ -134,12 +134,12 @@ export const Razdel: FC = () => {
     const res = await get(query);
 
     setRazdel(
-      res?.data.results.map((item: any, index: number) => ({
+      (res?.data?.results || []).map((item: any, index: number) => ({
         ...item,
         index: index + 1,
       }))
     );
-    setTotal(res?.data.pagination.totalItems);
+    setTotal(res?.data?.pagination?.totalItems || 0);
   };
 
   // CREATE
@@ -177,7 +177,7 @@ export const Razdel: FC = () => {
   const handlePageChange = (newPage: number) => {
     router.push(
       `?page=${newPage}&pageSize=${pageSize}&search=${
-        params.get("search") || GlobalVars.NullString
+        encodeURIComponent(params.get("search") || GlobalVars.NullString)
       }`
     );
   };
@@ -185,7 +185,7 @@ export const Razdel: FC = () => {
   const handlePageSizeChange = (pageSize: number) => {
     router.push(
       `?page=1&pageSize=${pageSize}&search=${
-        params.get("search") || GlobalVars.NullString
+        encodeURIComponent(params.get("search") || GlobalVars.NullString)
       }`
     );
   };

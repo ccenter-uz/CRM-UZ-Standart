@@ -118,13 +118,13 @@ export const Executer: FC = () => {
     const res = await get(query);
 
     setOrganizations(
-      res?.data.results.map((item: any, index: number) => ({
+      (res?.data?.results || []).map((item: any, index: number) => ({
         ...item,
         index: index + 1,
       }))
     );
 
-    setTotal(res?.data.pagination?.totalItems);
+    setTotal(res?.data?.pagination?.totalItems || 0);
   };
 
   // LOAD
@@ -168,14 +168,14 @@ export const Executer: FC = () => {
   const handlePageChange = (newPage: number) => {
     router.push(
       `?page=${newPage}&pageSize=${pageSize}&search=${
-        params.get("search") || GlobalVars.NullString
+        encodeURIComponent(params.get("search") || GlobalVars.NullString)
       }`
     );
   };
   const handlePageSizeChange = (pageSize: number) => {
     router.push(
       `?page=1&pageSize=${pageSize}&search=${
-        params.get("search") || GlobalVars.NullString
+        encodeURIComponent(params.get("search") || GlobalVars.NullString)
       }`
     );
   };

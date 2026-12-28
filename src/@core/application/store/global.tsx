@@ -28,7 +28,7 @@ const useGlobalStore = create((set) => ({
       params,
     });
     set({
-      performers: fetchingPerformers.data?.results.map(
+      performers: (fetchingPerformers?.data?.results || []).map(
         (item: any, index: number) => ({ ...item, index: index + 1 })
       ),
     });
@@ -43,7 +43,7 @@ const useGlobalStore = create((set) => ({
       params,
     });
     set({
-      organizations: fetchingOrganizations.data?.results?.map(
+      organizations: (fetchingOrganizations?.data?.results || []).map(
         (item: any, index: number) => ({ ...item, index: index + 1 })
       ),
     });
@@ -58,7 +58,7 @@ const useGlobalStore = create((set) => ({
       params,
     });
     set({
-      operators: fetchingOperators.data?.results.map(
+      operators: (fetchingOperators?.data?.results || []).map(
         (item: any, index: number) => ({ ...item, index: index + 1 })
       ),
     });
@@ -73,7 +73,7 @@ const useGlobalStore = create((set) => ({
       params: { page, pageSize, search },
     });
     set({
-      razdel: fethingRazdel.data?.results?.map((item: any, index: number) => ({
+      razdel: (fethingRazdel?.data?.results || []).map((item: any, index: number) => ({
         ...item,
         index: index + 1,
       })),
@@ -89,7 +89,7 @@ const useGlobalStore = create((set) => ({
       params: { search: GlobalVars.NullString, page, pageSize },
     });
     set({
-      podrazdel: fethingPodrazdel.data?.results?.map(
+      podrazdel: (fethingPodrazdel?.data?.results || []).map(
         (item: any, index: number) => ({
           ...item,
           index: index + 1,
@@ -107,7 +107,7 @@ const useGlobalStore = create((set) => ({
     const fethingRegions = await api.get(`/RegionCategories/all`, {
       params: { page, pageSize, search },
     });
-    set({ regions: fethingRegions.data?.results });
+    set({ regions: fethingRegions?.data?.results || [] });
     set({ loading: false });
   },
   getDistrictByRegionId: async (id: string, page = 1, pageSize = 1000000) => {
@@ -116,7 +116,7 @@ const useGlobalStore = create((set) => ({
       params: { page, pageSize, search: GlobalVars.NullString },
     });
     set({
-      district: fethingDistrict.data?.results?.map(
+      district: (fethingDistrict?.data?.results || []).map(
         (item: any, index: number) => ({
           ...item,
           index: index + 1,
@@ -134,7 +134,7 @@ const useGlobalStore = create((set) => ({
       params: { page, pageSize },
     });
     set({
-      district: fethingDistrict.data?.results?.map(
+      district: (fethingDistrict?.data?.results || []).map(
         (item: any, index: number) => ({
           ...item,
         })

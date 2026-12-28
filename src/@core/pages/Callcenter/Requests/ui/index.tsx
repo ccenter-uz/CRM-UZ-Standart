@@ -77,7 +77,7 @@ export const Requests: FC = () => {
 
     const res = await GET(query);
 
-    res.status === 200 && setTotal(res?.data?.pagination?.totalItems);
+    res?.status === 200 && setTotal(res?.data?.pagination?.totalItems || 0);
   };
   // get-all-data
   useEffect(() => {
@@ -117,10 +117,10 @@ export const Requests: FC = () => {
       globalVars.applicant_birthday
     }=${values.applicant_birthday || GlobalVars.NullString}&${
       globalVars.applicant
-    }=${values.applicant || GlobalVars.NullString}&${globalVars.response}=${
+    }=${encodeURIComponent(values.applicant || GlobalVars.NullString)}&${globalVars.response}=${
       values.response || GlobalVars.NullString
     }&${globalVars.income_number}=${
-      values.income_number || GlobalVars.NullString
+      encodeURIComponent(values.income_number || GlobalVars.NullString)
     }&${globalVars.region}=${values.region || GlobalVars.NullString}&${
       globalVars.district
     }=${values.district || GlobalVars.NullString}&${globalVars.subCategoryId}=${
@@ -143,7 +143,7 @@ export const Requests: FC = () => {
       }=${params.get(`${globalVars.operators}`)}&${globalVars.status}=${
         params.get(`${globalVars.status}`) || GlobalVars.NullString
       }&${globalVars.applicant}=${
-        params.get(`${globalVars.applicant}`) || GlobalVars.NullString
+        encodeURIComponent(params.get(`${globalVars.applicant}`) || GlobalVars.NullString)
       }&${globalVars.phone}=${
         params.get(`${globalVars.phone}`) || GlobalVars.NullString
       }&${globalVars.response}=${
@@ -151,7 +151,7 @@ export const Requests: FC = () => {
       }&${globalVars.applicant_birthday}=${
         params.get(`${globalVars.applicant_birthday}`) || GlobalVars.NullString
       }&${globalVars.income_number}=${
-        params.get(`${globalVars.income_number}`) || GlobalVars.NullString
+        encodeURIComponent(params.get(`${globalVars.income_number}`) || GlobalVars.NullString)
       }&${globalVars.region}=${
         params.get(`${globalVars.region}`) || GlobalVars.NullString
       }&${globalVars.district}=${
@@ -178,10 +178,10 @@ export const Requests: FC = () => {
       }&${globalVars.applicant_birthday}=${
         params.get(`${globalVars.applicant_birthday}`) || GlobalVars.NullString
       }&${globalVars.applicant}=${
-        params.get(`${globalVars.applicant}`) || GlobalVars.NullString
+        encodeURIComponent(params.get(`${globalVars.applicant}`) || GlobalVars.NullString)
       }&${globalVars.response}=${params.get(`${globalVars.response}`)}&${
         globalVars.income_number
-      }=${params.get(`${globalVars.income_number}`) || GlobalVars.NullString}&${
+      }=${encodeURIComponent(params.get(`${globalVars.income_number}`) || GlobalVars.NullString)}&${
         globalVars.region
       }=${params.get(`${globalVars.region}`) || GlobalVars.NullString}&${
         globalVars.district

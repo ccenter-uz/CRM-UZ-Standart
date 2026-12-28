@@ -31,8 +31,8 @@ export const Itempage: FC = () => {
   const router = useRouter();
   const { data, getData, loading, setLoading } = useItemPage();
   const { isOpen, onClose, onOpen } = useDisclosure();
-  const wordRef = useRef<any>();
-  const iframeRef = useRef<any>();
+  const wordRef = useRef<any>(null);
+  const iframeRef = useRef<any>(null);
   const breadcrumb = [
     {
       id: 1,
@@ -133,6 +133,7 @@ export const Itempage: FC = () => {
             href={`${IMG_URL}/${data[0]?.response_file}`}
             fontSize={scssVariables.fonts.parag}
             target="_blank"
+            rel="noopener noreferrer"
             textDecoration={"underline"}
             color={"blue.400"}
             display={"flex"}

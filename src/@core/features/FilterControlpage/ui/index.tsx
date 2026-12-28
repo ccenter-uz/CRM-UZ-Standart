@@ -21,7 +21,7 @@ export const FilterControlpage = () => {
   const handleFinish = async (values: { search: string }) => {
     const query = `?page=${GlobalVars.FirstPage}&pageSize=${
       GlobalVars.DefaultPageSize
-    }&search=${values.search || GlobalVars.NullString}`;
+    }&search=${encodeURIComponent(values.search || GlobalVars.NullString)}`;
     router.push(query);
   };
 

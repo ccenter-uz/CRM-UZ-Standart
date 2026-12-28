@@ -4,8 +4,8 @@ import { Box } from "@chakra-ui/react";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 
-const withLayout = ({ children }: { children: React.ReactNode }) => {
-  if (!cookies().has("access_token")) return redirect("/signin");
+const withLayout = async ({ children }: { children: React.ReactNode }) => {
+  if (!(await cookies()).has("access_token")) return redirect("/signin");
 
   return (
     <Box display={"flex"} className="wrapper">

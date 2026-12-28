@@ -18,7 +18,7 @@ import {
   statusList,
 } from "@/@core/pages/Callcenter/Leaverequest/model/helper";
 import AutocompleteSelect from "@/@core/shared/ui/Autocomplete";
-import InputMask from "react-input-mask";
+import InputMask from "@mona-health/react-input-mask";
 import { GlobalVars } from "@/@core/shared/vars";
 import dayjs from "dayjs";
 
@@ -143,11 +143,11 @@ export const FilterTable: FC<Props> = (props) => {
     router.push(
       `?page=${params.get("page") || 1}&pageSize=${
         params.get("pageSize") || 10
-      }&applicant=${params.get("applicant")}&operators=${params.get(
+      }&applicant=${encodeURIComponent(String(params.get("applicant")))}&operators=${params.get(
         "operators"
-      )}&response=${params.get("response")}&income_number=${params.get(
+      )}&response=${params.get("response")}&income_number=${encodeURIComponent(String(params.get(
         "income_number"
-      )}&region=${params.get("region")}&district=${params.get(
+      )))}&region=${params.get("region")}&district=${params.get(
         "district"
       )}&subCategoryId=${params.get(
         "subCategoryId"

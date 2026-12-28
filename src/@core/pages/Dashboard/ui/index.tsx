@@ -148,7 +148,7 @@ export const Dashboard: FC<any> = (props) => {
 
     res?.status === 200 &&
       (setTableData(
-        res?.data?.results?.map((item: any, index: number) => ({
+        (res?.data?.results || []).map((item: any, index: number) => ({
           index: index + 1,
           podrazdel: item?.sub_category_orgs?.title,
           income: item?.sub_category_orgs?.count,

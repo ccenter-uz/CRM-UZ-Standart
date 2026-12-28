@@ -4,16 +4,24 @@ import { toast } from "react-toastify";
 
 export const api = axios.create({
   baseURL: "https://api.uzstd.ccenter.uz/api/v1",
+  timeout: 60000,
 });
 
 export const IMG_URL= "https://storage.googleapis.com/telecom2003"
 
+// Query values must go through `params`, never into the path
+export const isSafePath = (url = "") => !/\.\.|%2e|[?#\\\x00-\x20\x7f]/i.test(url);
+
 // Interceptor for all api request
 api.interceptors.request.use(
   function (config) {
+    // ids come from the address bar; block "../" from steering the token to another endpoint
+    if (!isSafePath(config.url)) {
+      return Promise.reject(new Error("Нотўғри сўров манзили"));
+    }
     const token = Cookies.get("access_token");
     config.headers = {
-      Authorization: `Bearer ${token}`,
+      ...(token && { Authorization: `Bearer ${token}` }),
       "Content-Type": "application/json",
       Accept: "application/json",
       ...config.headers,
@@ -54,7 +62,7 @@ api.interceptors.response.use(
     if (error.response.status === 403) {
       return (
         toast.error(error.response.data.message, {
-          position: toast.POSITION.BOTTOM_RIGHT,
+          position: "bottom-right",
           hideProgressBar: false,
         }),
         Cookies.remove("access_token"),
@@ -64,25 +72,25 @@ api.interceptors.response.use(
     }
     if (error.response.status === 400) {
       return toast.warn(error.response.data.message, {
-        position: toast.POSITION.BOTTOM_RIGHT,
+        position: "bottom-right",
         hideProgressBar: false,
       });
     }
     if (error.response.status === 422) {
       return toast.warn(error.response.data.message, {
-        position: toast.POSITION.BOTTOM_RIGHT,
+        position: "bottom-right",
         hideProgressBar: false,
       });
     }
     if (error.response.status === 401) {
       return toast.error(error.response.data.message, {
-        position: toast.POSITION.BOTTOM_RIGHT,
+        position: "bottom-right",
         hideProgressBar: false,
       });
     }
 
     return toast.error(error.response.data.message, {
-      position: toast.POSITION.BOTTOM_RIGHT,
+      position: "bottom-right",
       hideProgressBar: false,
     });
   }
